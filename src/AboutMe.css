@@ -1,0 +1,945 @@
+/* Página "Sobre mí" (src/AboutMe.jsx). Las medidas en px son del lienzo de
+   1920×1080; las de .ab-band van sobre la barra negra principal (x a lo
+   largo de la barra, y hacia abajo desde su orilla superior). */
+.ab-root {
+	--red: #ec2a2a;
+	--bar-0: #1fc3ee;
+	--bar-1: #f3d417;
+	position: relative;
+	width: 100vw;
+	height: 100dvh;
+	min-height: 100vh;
+	overflow: hidden;
+	background: #0012b2;
+	font-family: "Montserrat", sans-serif;
+	color: #ffffff;
+}
+
+.ab-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.ab-stage {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform-origin: 0 0;
+}
+
+@keyframes ab-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes ab-swap {
+	from {
+		opacity: 0;
+		transform: translateX(-28px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes ab-tag-in {
+	from {
+		opacity: 0;
+		transform: translateX(60px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.ab-photo {
+	animation: ab-fade 0.35s ease both;
+}
+
+/* ── Recuadro girado ── */
+.ab-band {
+	position: absolute;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+}
+.ab-band .ab-sec > * {
+	position: absolute;
+}
+.ab-band .ab-sec {
+	animation: ab-swap 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ab-band .ab-sec-title {
+	animation-delay: 0.04s;
+}
+.ab-band .ab-sec-branch {
+	animation-delay: 0.08s;
+}
+.ab-band .ab-sec-counters {
+	animation-delay: 0.12s;
+}
+
+/* LB ◎•• RB */
+.ab-shift-row {
+	position: absolute;
+	left: 172px;
+	top: -160px;
+	height: 140px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+.ab-shift {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+.ab-shift:disabled {
+	cursor: default;
+}
+.ab-shift:focus-visible,
+.ab-dot:focus-visible {
+	outline: 4px solid #60d9fe;
+	outline-offset: 4px;
+}
+.ab-shift-key {
+	font-size: 102px;
+	font-weight: 900;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: #ffffff;
+	-webkit-text-stroke: 0.08em #000000;
+	paint-order: stroke fill;
+	transition: color 0.25s ease;
+}
+.ab-chevron {
+	width: 48px;
+	height: 58px;
+	fill: var(--red);
+	stroke: #ffffff;
+	stroke-width: 3;
+	stroke-linejoin: round;
+	transition:
+		transform 0.15s ease,
+		fill 0.25s ease;
+}
+.ab-shift:not(:disabled):hover .ab-chevron {
+	transform: scale(1.18);
+}
+.ab-shift-row.is-disabled .ab-chevron {
+	fill: #9a9a9a;
+}
+.ab-shift-row.is-disabled .ab-shift-key {
+	color: #b9b9b9;
+}
+.ab-dots {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 30px 0 24px;
+}
+.ab-dot {
+	width: 14px;
+	height: 14px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55);
+	cursor: pointer;
+	transition: transform 0.15s ease;
+}
+.ab-dot.active {
+	width: 30px;
+	height: 30px;
+	background: radial-gradient(circle, #ffffff 0 4px, transparent 5px 8px, #ffffff 9px);
+}
+.ab-dot:not(.active):not(:disabled):hover {
+	transform: scale(1.35);
+}
+.ab-dot:disabled {
+	cursor: default;
+}
+
+/* Nombre, nivel y barras (sobre la barra negra) */
+.ab-name {
+	left: 330px;
+	top: 10px;
+	width: 290px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	font-size: 37px;
+	font-weight: 600;
+	line-height: 41px;
+}
+.ab-slash {
+	left: 640px;
+	top: 20px;
+	width: 4px;
+	height: 86px;
+	background: #22b3e6;
+	transform: rotate(35deg);
+}
+/* "desde 2014" (año de inicio de la faceta): la palabra encima del año */
+.ab-since {
+	left: 678px;
+	top: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-style: italic;
+	line-height: 1;
+}
+.ab-since-label {
+	font-size: 28px;
+	font-weight: 600;
+	color: #cfcfcf;
+}
+.ab-since-value {
+	font-size: 84px;
+	font-weight: 500;
+}
+
+/* Herramientas: recuadros inclinados, hasta tres filas dentro de la barra.
+   El ancho deja la tercera fila fuera del marco de la foto, que entra más
+   cuanto más abajo. */
+.ab-tools {
+	left: 858px;
+	top: 6px;
+	width: 258px;
+}
+.ab-tools-label {
+	display: block;
+	margin-bottom: 5px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 22px;
+	font-weight: 700;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--bar-0);
+}
+.ab-tools-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	/* Tres filas como máximo (lo que no quepa no se ve): no salen de la barra */
+	max-height: 116px;
+	overflow: hidden;
+	padding-left: 4px;
+	margin-left: -4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ab-tool {
+	padding: 2px 10px 3px;
+	border: 2px solid rgba(255, 255, 255, 0.85);
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.1;
+	white-space: nowrap;
+	transform: skewX(-12deg);
+}
+
+/* Título (sobre lo blanco) */
+.ab-title-icon {
+	left: 262px;
+	top: 146px;
+	width: 84px;
+	height: 84px;
+	object-fit: contain;
+}
+.ab-title-text {
+	left: 362px;
+	top: 172px;
+	margin: 0;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 82px;
+	font-weight: 800;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.06em;
+	color: #111111;
+}
+
+/* Rama (sobre la barra negra de en medio) */
+.ab-branch-icon {
+	left: 196px;
+	top: 244px;
+	width: 380px;
+	height: 196px;
+	object-fit: contain;
+}
+.ab-branch-label {
+	left: 352px;
+	top: 286px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 36px;
+	font-weight: 800;
+	font-style: italic;
+	line-height: 1;
+	color: #d2d2d2;
+	-webkit-text-stroke: 0.16em #1c1c1c;
+	paint-order: stroke fill;
+}
+.ab-branch-value {
+	left: 366px;
+	top: 324px;
+	height: 56px;
+	font-size: 40px;
+	font-weight: 600;
+	line-height: 56px;
+	white-space: nowrap;
+}
+
+/* Contadores (abajo, sobre lo blanco) */
+.ab-counters {
+	left: 300px; /* COUNTERS.left en AboutMe.jsx */
+	top: 366px;
+	white-space: nowrap;
+}
+.ab-counter {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 10px;
+	margin-right: 28px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-style: italic;
+	line-height: 1;
+}
+.ab-counter-label {
+	font-size: 44px;
+	font-weight: 700;
+	color: #111111;
+}
+.ab-counter-dot {
+	font-size: 44px;
+	font-weight: 800;
+	color: #111111;
+}
+.ab-counter-value {
+	font-size: 88px;
+	font-weight: 500;
+	color: #a9a9a9;
+}
+.ab-zero {
+	color: #dedede;
+}
+
+/* ── Etiqueta (crece hacia la izquierda) ── */
+.ab-tag {
+	position: absolute;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+}
+.ab-tag-box {
+	position: absolute;
+	right: 0;
+	top: 0;
+	display: flex;
+	align-items: flex-start;
+	box-sizing: border-box;
+	animation: ab-tag-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ab-tag-icon {
+	flex: none;
+	object-fit: contain;
+}
+.ab-tag-text {
+	padding: 0 34px 0 20px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 108px;
+	font-weight: 800;
+	font-style: italic;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+	color: var(--red);
+}
+
+/* ── Gráfica de experiencia ── */
+.ab-chart {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+	pointer-events: none;
+	visibility: hidden;
+	transition: visibility 0s linear 0.35s;
+}
+.ab-chart.open {
+	visibility: visible;
+	transition-delay: 0s;
+}
+.ab-chart-back {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
+}
+.ab-chart-dim {
+	fill: rgba(16, 18, 32, 0.34);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.ab-chart-panel {
+	fill: #2b2d37;
+	transform: translateX(2700px);
+	transition: transform 0.32s cubic-bezier(0.55, 0, 0.75, 0.35);
+}
+.ab-chart.open .ab-chart-dim {
+	opacity: 1;
+}
+.ab-chart.open .ab-chart-panel {
+	transform: none;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ab-chart > .ab-chart-title {
+	position: absolute;
+	left: 628px;
+	top: 362px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 136px;
+	font-weight: 800;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+	color: #ffffff;
+	text-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+.ab-chart.open > .ab-chart-title {
+	opacity: 1;
+	animation: ab-title-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+@keyframes ab-title-in {
+	from {
+		opacity: 0;
+		margin-left: -120px;
+	}
+	to {
+		opacity: 1;
+		margin-left: 0;
+	}
+}
+
+.ab-plot {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+}
+.ab-plot-svg {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
+}
+.ab-circle,
+.ab-rings,
+.ab-radar {
+	transform-box: view-box;
+	opacity: 0;
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
+}
+.ab-circle {
+	transform: scale(0.35);
+}
+.ab-rings {
+	transform: scale(0.8);
+	fill: none;
+	stroke: #2f7fe8;
+	stroke-width: 3;
+}
+.ab-rings circle:nth-child(3),
+.ab-rings circle:nth-child(4) {
+	stroke-opacity: 0.6;
+}
+.ab-radar {
+	transform: scale(0);
+}
+.ab-radar polygon {
+	stroke-linejoin: round;
+}
+.ab-radar-fill {
+	stroke: #ffffff;
+	stroke-width: 6;
+}
+.ab-radar-m,
+.ab-radar-c {
+	fill: none;
+	stroke-width: 5;
+	opacity: 0.75;
+}
+.ab-radar-m {
+	stroke: #ff5fd2;
+}
+.ab-radar-c {
+	stroke: #5ff6ff;
+}
+.ab-chart.open .ab-circle,
+.ab-chart.open .ab-rings,
+.ab-chart.open .ab-radar {
+	opacity: 1;
+	transform: none;
+}
+.ab-chart.open .ab-circle {
+	transition:
+		opacity 0.25s ease calc(0.14s + var(--i) * 0.07s),
+		transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1) calc(0.14s + var(--i) * 0.07s);
+}
+.ab-chart.open .ab-rings {
+	transition:
+		opacity 0.4s ease calc(0.26s + var(--i) * 0.07s),
+		transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.26s + var(--i) * 0.07s);
+}
+.ab-chart.open .ab-radar {
+	transition:
+		opacity 0.2s ease 0.5s,
+		transform 0.5s cubic-bezier(0.34, 1.5, 0.5, 1) 0.5s;
+}
+
+/* Textos de cada círculo, en múltiplos de su radio (--r) */
+.ab-skill {
+	position: absolute;
+	width: 0;
+	height: 0;
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+.ab-chart.open .ab-skill {
+	opacity: 1;
+	transition: opacity 0.3s ease calc(0.3s + var(--i) * 0.07s);
+}
+.ab-skill-rot {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+}
+.ab-skill-years,
+.ab-skill-name,
+.ab-skill-tag {
+	position: absolute;
+	white-space: nowrap;
+}
+.ab-skill-years {
+	left: 0;
+	top: 0;
+	transform: translate(-50%, -54%);
+	font-size: calc(var(--r) * 1.12);
+	font-weight: 800;
+	font-style: italic;
+	line-height: 1;
+	text-shadow: 0 4px 0 rgba(0, 30, 110, 0.25);
+}
+.ab-skill-name {
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: calc(var(--r) * 0.62);
+	font-weight: 600;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	text-shadow: 0 3px 0 rgba(0, 30, 110, 0.25);
+}
+.ab-skill.is-right .ab-skill-name {
+	left: calc(var(--r) * (0.38 + (var(--digits) - 1) * 0.36));
+	bottom: calc(var(--r) * -0.06);
+	transform: rotate(-13deg);
+	transform-origin: 0 100%;
+}
+.ab-skill.is-left .ab-skill-name {
+	right: calc(var(--r) * (0.4 + (var(--digits) - 1) * 0.36));
+	bottom: calc(var(--r) * 0.02);
+	transform: rotate(-13deg);
+	transform-origin: 100% 100%;
+}
+.ab-skill-tag {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: calc(var(--r) * 2.34);
+	height: calc(var(--r) * 0.28);
+	padding-left: calc(var(--r) * 0.5);
+	box-sizing: border-box;
+	background: rgba(0, 0, 0, 0.94);
+	font-size: calc(var(--r) * 0.17);
+	font-weight: 600;
+}
+.ab-skill.is-right .ab-skill-tag {
+	left: calc(var(--r) * 0.08);
+	top: calc(var(--r) * 0.29);
+}
+.ab-skill.is-left .ab-skill-tag {
+	left: calc(var(--r) * -1.55);
+	top: calc(var(--r) * 0.54);
+}
+.ab-skill-icon {
+	position: absolute;
+	left: calc(var(--r) * 0.02);
+	top: 50%;
+	height: calc(var(--r) * 0.42);
+	width: calc(var(--r) * 0.42);
+	object-fit: contain;
+	transform: translateY(-50%);
+}
+.ab-skill-accent {
+	position: absolute;
+	left: calc(var(--r) * 0.06);
+	top: 18%;
+	width: calc(var(--r) * 0.34);
+	height: 64%;
+	background: linear-gradient(90deg, #1d55dd, #4fabf3);
+	clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%);
+}
+
+/* Botón Atrás encima de la gráfica */
+.ab-root .help-bar {
+	z-index: 30;
+}
+
+/* ── Celular y pantallas verticales: una columna ── */
+.ab-root.is-mobile {
+	overflow: hidden;
+}
+.ab-scroll {
+	position: absolute;
+	inset: 0;
+	overflow-y: auto;
+	background: linear-gradient(180deg, #62c4fb 0%, #1c4fd8 45%, #0012b2 100%);
+}
+.is-mobile .ab-shift-row {
+	position: relative;
+	left: auto;
+	top: auto;
+	height: auto;
+	justify-content: space-between;
+	padding: 12px 16px;
+}
+.is-mobile .ab-shift-key {
+	font-size: min(10vw, 48px);
+}
+.is-mobile .ab-chevron {
+	width: 22px;
+	height: 28px;
+}
+.is-mobile .ab-dots {
+	gap: 10px;
+	margin: 0;
+}
+.is-mobile .ab-dot {
+	width: 10px;
+	height: 10px;
+}
+.is-mobile .ab-dot.active {
+	width: 22px;
+	height: 22px;
+	background: radial-gradient(circle, #ffffff 0 3px, transparent 4px 6px, #ffffff 7px);
+}
+.ab-art {
+	position: relative;
+	overflow: hidden;
+}
+
+.is-mobile .ab-info {
+	position: relative;
+	z-index: 1;
+	margin: -18px 12px 0;
+	animation: ab-fade 0.3s ease both;
+}
+.is-mobile .ab-sec {
+	position: relative;
+	padding: 14px 18px;
+}
+.is-mobile .ab-sec-top {
+	display: grid;
+	grid-template-columns: auto auto 1fr;
+	align-items: center;
+	column-gap: 14px;
+	row-gap: 12px;
+	background: #000000;
+	border-top: 4px solid #ff1d25;
+}
+.is-mobile .ab-name {
+	width: auto;
+	font-size: 18px;
+	line-height: 22px;
+}
+.is-mobile .ab-slash {
+	position: static;
+	width: 3px;
+	height: 44px;
+	transform: rotate(25deg);
+}
+.is-mobile .ab-since {
+	flex-direction: row;
+	align-items: baseline;
+	gap: 8px;
+}
+.is-mobile .ab-since-label {
+	font-size: 16px;
+}
+.is-mobile .ab-since-value {
+	font-size: 44px;
+}
+.is-mobile .ab-tools {
+	grid-column: 1 / -1;
+	width: auto;
+}
+.is-mobile .ab-tools-label {
+	margin-bottom: 6px;
+	font-size: 13px;
+}
+.is-mobile .ab-tools-list {
+	gap: 6px 8px;
+}
+.is-mobile .ab-tool {
+	padding: 2px 10px 3px;
+	font-size: 18px;
+}
+.is-mobile .ab-sec-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: #ffffff;
+}
+.is-mobile .ab-title-icon {
+	width: 42px;
+	height: 42px;
+}
+.is-mobile .ab-title-text {
+	font-size: 36px;
+}
+.is-mobile .ab-sec-branch {
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
+	overflow: hidden;
+	background: #000000;
+}
+.is-mobile .ab-branch-icon {
+	position: absolute;
+	left: -10px;
+	top: -30px;
+	width: 140px;
+	height: 120px;
+	opacity: 0.85;
+}
+.is-mobile .ab-branch-label,
+.is-mobile .ab-branch-value {
+	position: relative;
+	left: auto;
+	top: auto;
+}
+.is-mobile .ab-branch-label {
+	font-size: 18px;
+}
+.is-mobile .ab-branch-value {
+	height: auto;
+	font-size: 20px;
+	line-height: 1.2;
+}
+.is-mobile .ab-sec-counters {
+	background: #ffffff;
+}
+.is-mobile .ab-counter {
+	margin-right: 22px;
+}
+.is-mobile .ab-counter-label,
+.is-mobile .ab-counter-dot {
+	font-size: 22px;
+}
+.is-mobile .ab-counter-value {
+	font-size: 44px;
+}
+.is-mobile .help-bar {
+	position: static;
+	padding-top: 26px;
+	padding-bottom: 26px;
+}
+
+.ab-chart-mobile {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+	background: #2b2d37;
+	visibility: hidden;
+	opacity: 0;
+	transition:
+		opacity 0.25s ease,
+		visibility 0s linear 0.25s;
+}
+.ab-chart-mobile.open {
+	visibility: visible;
+	opacity: 1;
+	transition: opacity 0.25s ease;
+}
+.ab-mx-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 22px 18px 0;
+}
+.ab-mx .ab-chart-title {
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: min(12vw, 60px);
+	font-weight: 800;
+	font-style: italic;
+	line-height: 1;
+	color: #ffffff;
+	transform: rotate(-6deg);
+	transform-origin: 0 100%;
+}
+.ab-mx-sub {
+	margin-top: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #9fb4d8;
+}
+.ab-mx-radar {
+	flex: none;
+	width: min(30vw, 120px);
+	height: min(30vw, 120px);
+}
+.ab-mx-radar line {
+	stroke: rgba(80, 150, 240, 0.6);
+	stroke-width: 6;
+}
+.ab-mx-radar polygon {
+	fill: rgba(255, 255, 255, 0.55);
+	stroke: #ffffff;
+	stroke-width: 8;
+	stroke-linejoin: round;
+}
+.ab-mx-list {
+	display: grid;
+	gap: 26px;
+	margin: 26px 0 0;
+	padding: 0 18px 0 30px;
+	list-style: none;
+}
+.ab-mx-item {
+	display: flex;
+	align-items: center;
+	gap: 26px;
+	opacity: 0;
+	transform: translateX(-30px) rotate(-5deg);
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
+}
+.ab-mx-item:nth-child(even) {
+	margin-left: 34px;
+}
+.ab-chart-mobile.open .ab-mx-item {
+	opacity: 1;
+	transform: rotate(-5deg);
+	transition:
+		opacity 0.3s ease calc(0.1s + var(--i) * 0.07s),
+		transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--i) * 0.07s);
+}
+.ab-mx-circle {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 84px;
+	height: 84px;
+	border-radius: 50%;
+	background: var(--color);
+	box-shadow:
+		0 0 0 7px #2b2d37,
+		0 0 0 9px rgba(47, 127, 232, 0.9),
+		0 0 0 17px #2b2d37,
+		0 0 0 19px rgba(47, 127, 232, 0.55);
+	font-size: 44px;
+	font-weight: 800;
+	font-style: italic;
+	line-height: 1;
+}
+.ab-mx-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+.ab-mx-name {
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 32px;
+	font-weight: 600;
+	font-style: italic;
+	line-height: 1.05;
+	overflow-wrap: anywhere;
+}
+.ab-mx-tag {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: max-content;
+	max-width: 100%;
+	min-width: 150px;
+	margin-top: 6px;
+	padding: 5px 16px 5px 8px;
+	background: #000000;
+	font-size: 14px;
+	font-weight: 600;
+}
+.ab-mx-accent,
+.ab-mx-icon {
+	flex: none;
+	width: 22px;
+	height: 16px;
+}
+.ab-mx-accent {
+	background: linear-gradient(90deg, #1d55dd, #4fabf3);
+	clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%);
+}
+.ab-mx-icon {
+	height: 22px;
+	object-fit: contain;
+}
+.ab-chart-mobile .help-bar {
+	position: static;
+	margin-top: auto;
+	padding-bottom: 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ab-root *,
+	.ab-chart-mobile * {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0s !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+	}
+}

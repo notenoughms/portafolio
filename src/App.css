@@ -1,0 +1,46 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background: #000;
+	overflow: hidden;
+}
+
+#menu-screen {
+	position: relative;
+	width: 100vw;
+	height: 100dvh;
+	min-height: 100vh;
+	overflow: hidden;
+}
+
+/* Detrás de la animación del menú: blanco (su lado izquierdo es transparente) */
+#menu-screen .menu-background-white {
+	position: absolute;
+	inset: 0;
+	background: #ffffff;
+}
+
+/* Sin animación configurada: solo el degradado azul del fondo del menú */
+#menu-screen .menu-background-empty {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, #62c4fb 0%, #0012b2 100%);
+}
+
+#menu-screen video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+#main {
+	width: 100vw;
+	height: 100dvh;
+	min-height: 100vh;
+}

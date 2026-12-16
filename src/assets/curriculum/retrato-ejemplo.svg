@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="980" viewBox="0 0 760 980">
+	<!-- Retrato de ejemplo de un puesto del "Currículum": cámbialo en "portrait"
+	     de cada puesto de JOBS (src/data/portfolioData.js). Va a la derecha,
+	     detrás del recuadro azul, con fondo transparente. -->
+	<defs>
+		<linearGradient id="piel" x1="0" y1="0" x2="0.4" y2="1">
+			<stop offset="0" stop-color="#ffffff" />
+			<stop offset="1" stop-color="#cfd6ea" />
+		</linearGradient>
+		<linearGradient id="ropa" x1="0" y1="0" x2="0.3" y2="1">
+			<stop offset="0" stop-color="#e6ebf7" />
+			<stop offset="1" stop-color="#9fb0d8" />
+		</linearGradient>
+	</defs>
+	<g stroke="#1b2350" stroke-width="7" stroke-linejoin="round">
+		<path d="M120 980 C140 820 220 735 330 705 L360 640 H470 L492 705 C610 735 690 820 715 980 Z" fill="url(#ropa)" />
+		<path d="M360 640 L380 760 L414 700 L448 760 L470 640" fill="#ffffff" />
+		<path d="M372 560 H462 L470 662 H360 Z" fill="url(#piel)" />
+		<ellipse cx="420" cy="410" rx="150" ry="182" fill="url(#piel)" />
+		<path d="M262 400 C250 250 340 190 430 196 C540 200 600 280 578 410 C560 330 520 300 470 290 C430 330 340 350 262 400 Z" fill="#4a5380" />
+	</g>
+	<g fill="none" stroke="#1b2350" stroke-width="6" stroke-linecap="round">
+		<path d="M352 430 q22 -14 44 0" />
+		<path d="M462 430 q22 -14 44 0" />
+		<path d="M404 520 q22 10 46 -2" />
+	</g>
+</svg>

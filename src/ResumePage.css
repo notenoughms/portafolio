@@ -1,0 +1,1065 @@
+/* Página "Currículum" (ResumePage.jsx). Las medidas de .cv-stage son píxeles
+   de un lienzo de 1920×1080 (las de las referencias de P3R); el lienzo se
+   escala para caber en la ventana. Las de .cv-art son del lienzo del fondo y
+   del personaje, que cubre la ventana. */
+.cv-root {
+	--navy: #0d1255;
+	--cyan: #76edff;
+	--cyan-bar: #6de7f9;
+	--red: #e0241a;
+	--ease-in: cubic-bezier(0.2, 0.9, 0.25, 1);
+	--ease-out: cubic-bezier(0.6, 0, 0.85, 0.4);
+	position: relative;
+	width: 100vw;
+	height: 100dvh;
+	min-height: 100vh;
+	overflow: hidden;
+	background: #0a35c8;
+	font-family: "Montserrat", sans-serif;
+	color: #ffffff;
+}
+
+.cv-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* ── Entradas y salidas: cada cosa por el borde más cercano ── */
+@keyframes cv-in-left {
+	from {
+		transform: translateX(-1100px);
+	}
+}
+@keyframes cv-out-left {
+	to {
+		transform: translateX(-1100px);
+	}
+}
+@keyframes cv-in-right {
+	from {
+		transform: translateX(1100px);
+	}
+}
+@keyframes cv-out-right {
+	to {
+		transform: translateX(1100px);
+	}
+}
+.cv-in-left {
+	animation: cv-in-left 0.46s var(--ease-in) both;
+}
+.cv-in-right {
+	animation: cv-in-right 0.46s var(--ease-in) both;
+}
+.is-out .cv-in-left {
+	animation: cv-out-left 0.36s var(--ease-out) forwards;
+}
+.is-out .cv-in-right {
+	animation: cv-out-right 0.36s var(--ease-out) forwards;
+}
+
+/* ── Fondo, personaje y carta (ArtStage) ── */
+.cv-art-bg {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(172deg, #46e0ff 0%, #22b4f4 18%, #0b6fe0 42%, #0640cc 68%, #0228b4 100%);
+}
+.cv-caustics {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
+	fill: rgba(255, 255, 255, 0.4);
+	animation: cv-water 8s ease-in-out infinite alternate;
+}
+@keyframes cv-water {
+	to {
+		transform: translateX(46px);
+		opacity: 0.6;
+	}
+}
+
+/* Fondo blanco y título gris de la LISTA (detrás del personaje) */
+.cv-banner-art {
+	position: absolute;
+	inset: 0;
+	animation: cv-in-right 0.5s var(--ease-in) both;
+}
+.cv-banner-art.is-out {
+	animation: cv-out-right 0.4s var(--ease-out) forwards;
+}
+.cv-banner-text {
+	position: absolute;
+	left: 1230px;
+	top: 808px;
+	height: 250px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 250px;
+	font-weight: 800;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+	color: #a2a2a2;
+	transform: rotate(-41.3deg);
+	transform-origin: 0 100%;
+}
+
+/* Carta del trabajo */
+.cv-card {
+	position: absolute;
+	perspective: 1400px;
+}
+/* La carta flota como en animaciones/currículum-mostrar.html (CARTA.flotar): un
+   ciclo de 2 s, lineal, que sube 8 px y se mece ±0.8°. Empieza en el cuadro en
+   que la deja la transición. */
+.cv-card-float {
+	width: 100%;
+	height: 100%;
+	animation: cv-card-float 2s linear infinite;
+}
+@keyframes cv-card-float {
+	0%,
+	100% {
+		transform: translate(0, 0) rotate(0deg);
+	}
+	25% {
+		transform: translate(0, -4px) rotate(0.8deg);
+	}
+	50% {
+		transform: translate(0, -8px) rotate(0deg);
+	}
+	75% {
+		transform: translate(0, -4px) rotate(-0.8deg);
+	}
+}
+.cv-card-turn {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+}
+.cv-card-turn.is-reveal {
+	animation: cv-card-reveal 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+.cv-card-turn.is-flip {
+	animation: cv-card-flip 0.64s ease-in-out both;
+}
+.cv-card-turn.is-hide {
+	animation: cv-card-hide 0.42s ease-in both;
+}
+@keyframes cv-card-reveal {
+	from {
+		transform: rotateY(180deg);
+	}
+	to {
+		transform: rotateY(360deg);
+	}
+}
+@keyframes cv-card-flip {
+	from {
+		transform: rotateY(0deg);
+	}
+	to {
+		transform: rotateY(360deg);
+	}
+}
+@keyframes cv-card-hide {
+	from {
+		transform: rotateY(0deg);
+	}
+	to {
+		transform: rotateY(180deg);
+	}
+}
+.cv-card-face {
+	position: absolute;
+	inset: 0;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	container-type: inline-size;
+	filter: drop-shadow(0 10px 18px rgba(0, 0, 40, 0.45));
+}
+.cv-card-back {
+	transform: rotateY(180deg);
+	background: #678bc8;
+	filter: none;
+}
+.cv-card-art {
+	position: absolute;
+	left: 6%;
+	top: 4.2%;
+	width: 88%;
+	height: 91.6%;
+	object-fit: cover;
+}
+.cv-card-art-svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.cv-card-frame {
+	fill: #0b1036;
+}
+.cv-card-line {
+	fill: none;
+	stroke: #9fdcff;
+	stroke-width: 2.5;
+}
+.cv-card-plaque {
+	fill: #0b1036;
+	stroke: #9fdcff;
+	stroke-width: 2.5;
+}
+.cv-card-numeral {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 4%;
+	font-family: "Times New Roman", Georgia, serif;
+	font-size: 15cqw;
+	font-weight: 700;
+	line-height: 1;
+	text-align: center;
+	color: #ffffff;
+}
+
+/* ── Interfaz ── */
+.cv-screen {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.cv-stage {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1920px;
+	height: 1080px;
+	transform-origin: 0 0;
+}
+:where(.cv-root) button {
+	pointer-events: auto;
+	font: inherit;
+	color: inherit;
+}
+.cv-root button:focus-visible {
+	outline: 4px solid #ffe84a;
+	outline-offset: 4px;
+}
+
+/* LISTA */
+.cv-list-title {
+	position: absolute;
+	left: 70px;
+	top: 148px;
+	margin: 0;
+	font-size: 96px;
+	font-weight: 900;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	text-shadow: 0 4px 0 rgba(0, 10, 60, 0.25);
+}
+.cv-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.cv-row {
+	position: absolute;
+	width: 606px;
+	height: 135px;
+	transition:
+		top 0.2s ease,
+		left 0.2s ease,
+		opacity 0.2s ease;
+	animation: cv-in-left 0.46s var(--ease-in) calc(var(--i) * 0.035s) both;
+}
+.is-out .cv-row {
+	animation: cv-out-left 0.34s var(--ease-out) calc(var(--i) * 0.015s) forwards;
+}
+.cv-row.is-hidden {
+	opacity: 0;
+	visibility: hidden;
+}
+.cv-row-button {
+	position: absolute;
+	inset: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	text-align: left;
+	cursor: pointer;
+}
+.cv-row-bg,
+.cv-row-edge {
+	position: absolute;
+	inset: 0;
+	clip-path: polygon(0 0, 583px 0, 100% 100%, 23px 100%);
+	background: var(--navy);
+}
+.cv-row-edge {
+	display: none;
+	background: var(--red);
+	transform: translate(16px, -7px);
+}
+.cv-card-icon {
+	position: absolute;
+	left: 14px;
+	top: -8px;
+	width: 66px;
+	height: 95px;
+	transform: rotate(-12deg);
+	overflow: visible;
+}
+.cv-card-icon-body {
+	fill: var(--navy);
+	stroke: var(--cyan);
+	stroke-width: 4;
+}
+.cv-card-icon-curl {
+	fill: var(--cyan);
+}
+.cv-card-icon text {
+	font-family: "Times New Roman", Georgia, serif;
+	font-size: 40px;
+	font-weight: 700;
+	fill: var(--cyan);
+}
+.cv-row-name {
+	position: absolute;
+	left: 96px;
+	top: 4px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 78px;
+	font-weight: 600;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	color: var(--cyan);
+}
+.cv-row-years {
+	position: absolute;
+	right: 30px;
+	top: 0;
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	font-style: italic;
+	color: var(--cyan);
+}
+.cv-row-years-label {
+	font-size: 28px;
+	font-weight: 800;
+}
+.cv-row-years-value {
+	font-size: 100px;
+	font-weight: 900;
+	line-height: 0.9;
+	letter-spacing: -0.04em;
+}
+.cv-row-bar {
+	position: absolute;
+	left: 36px;
+	top: 82px;
+	width: 546px;
+	height: 46px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 8px 100%);
+	background: var(--cyan-bar);
+	font-family: "Alegreya Sans", sans-serif;
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 46px;
+	color: #0b1650;
+}
+.cv-row.active .cv-row-bg {
+	background: #ffffff;
+}
+.cv-row.active .cv-row-edge {
+	display: block;
+}
+.cv-row.active .cv-row-name,
+.cv-row.active .cv-row-years {
+	color: #111111;
+}
+.cv-row.active .cv-row-bar {
+	background: #111111;
+	color: #ffffff;
+}
+.cv-row.active .cv-card-icon-body {
+	fill: #111111;
+	stroke: #ffffff;
+}
+.cv-row.active .cv-card-icon-curl,
+.cv-row.active .cv-card-icon text {
+	fill: #ffffff;
+}
+.cv-scrollbar {
+	position: absolute;
+	left: 34px;
+	top: 255px;
+	width: 14px;
+	height: 735px;
+	background: rgba(5, 10, 70, 0.55);
+	transform: skewX(9.46deg);
+	transform-origin: 0 0;
+	animation: cv-in-left 0.46s var(--ease-in) both;
+}
+.is-out .cv-scrollbar {
+	animation: cv-out-left 0.34s var(--ease-out) forwards;
+}
+.cv-scrollbar-thumb {
+	position: absolute;
+	left: 0;
+	right: 0;
+	background: #ffffff;
+	transition:
+		top 0.2s ease,
+		height 0.2s ease;
+}
+
+/* Detalle: título grande, LB/RB y barras */
+.cv-banner {
+	position: absolute;
+	left: -16px;
+	top: -16px;
+	margin: 0;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 184px;
+	font-weight: 800;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+}
+.cv-shift-row {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+.cv-shift {
+	position: absolute;
+	top: 76px;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.cv-shift-prev {
+	left: 40px;
+}
+.cv-shift-next {
+	left: 672px;
+}
+.cv-shift:disabled {
+	cursor: default;
+}
+.cv-shift-key {
+	font-size: 104px;
+	font-weight: 900;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: #ffffff;
+	-webkit-text-stroke: 0.08em #000000;
+	paint-order: stroke fill;
+}
+.cv-chevron {
+	width: 48px;
+	height: 58px;
+	fill: var(--red);
+	stroke: #ffffff;
+	stroke-width: 3;
+	stroke-linejoin: round;
+	transition: transform 0.15s ease;
+}
+.cv-shift:not(:disabled):hover .cv-chevron {
+	transform: scale(1.18);
+}
+.cv-shift:disabled .cv-chevron {
+	fill: #9a9a9a;
+}
+
+.cv-head {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 900px;
+	height: 420px;
+}
+.cv-head-shapes {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
+}
+.cv-head-white {
+	fill: #ffffff;
+}
+.cv-head-black {
+	fill: #000000;
+}
+.cv-head-text {
+	position: absolute;
+	inset: 0;
+}
+.cv-head-text > * {
+	position: absolute;
+	margin: 0;
+}
+.cv-company {
+	left: 40px;
+	top: 176px;
+	width: 720px;
+	font-family: "Alegreya Sans", sans-serif;
+	font-size: 46px;
+	font-weight: 500;
+	line-height: 1;
+	text-align: center;
+	color: #ffffff;
+}
+.cv-tag {
+	left: 52px;
+	top: 238px;
+	height: 42px;
+	padding: 0 26px 0 30px;
+	display: flex;
+	align-items: center;
+	clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+	background: #000000;
+	font-size: 25px;
+	font-weight: 700;
+	font-style: italic;
+	letter-spacing: 0.02em;
+	color: #ffffff;
+	transform: rotate(-13deg);
+	transform-origin: 0 100%;
+}
+.cv-job-title {
+	left: 186px;
+	top: 250px;
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 86px;
+	font-weight: 600;
+	font-style: italic;
+	line-height: 1;
+	color: #111111;
+}
+.cv-years-label {
+	left: 470px;
+	top: 292px;
+	width: 128px;
+	font-size: 30px;
+	font-weight: 800;
+	font-style: italic;
+	text-align: right;
+	color: #111111;
+}
+.cv-years-value {
+	left: 606px;
+	top: 150px;
+	font-size: 236px;
+	font-weight: 900;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.05em;
+	color: #000000;
+	-webkit-text-stroke: 0.035em #ffffff;
+	paint-order: stroke fill;
+}
+.cv-stars {
+	left: 256px;
+	top: 350px;
+	display: flex;
+	gap: 4px;
+}
+.cv-stars svg {
+	width: 30px;
+	height: 30px;
+	fill: #cfcfcf;
+}
+.cv-stars svg.is-on {
+	fill: #000000;
+}
+
+/* Detalle: descripción del lugar y LISTA de puestos */
+.cv-left-column {
+	position: absolute;
+	left: 84px;
+	top: 436px;
+	width: 640px;
+}
+.cv-description {
+	margin: 0;
+	font-family: "Alegreya Sans", sans-serif;
+	font-size: 39px;
+	font-weight: 500;
+	line-height: 44px;
+	color: #ffffff;
+	/* Contorno azul marino: se lee igual sobre el azul que sobre lo blanco
+	   de la animación (la franja y la camisa del personaje). */
+	-webkit-text-stroke: 0.16em #0a1550;
+	paint-order: stroke fill;
+}
+.cv-positions {
+	margin: 46px 0 0 -30px;
+}
+.cv-positions-title {
+	display: block;
+	-webkit-text-stroke: 0.18em #0a1550;
+	paint-order: stroke fill;
+	margin-bottom: 6px;
+	font-size: 27px;
+	font-weight: 800;
+	font-style: italic;
+}
+.cv-positions-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+.cv-position {
+	width: 342px;
+	height: 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 14px;
+	border: 0;
+	background: #0d1353;
+	box-shadow: inset 0 0 0 2px rgba(80, 120, 255, 0.35);
+	font-family: "Alegreya Sans", sans-serif;
+	font-size: 34px;
+	font-weight: 500;
+	color: #5fe3ff;
+	cursor: pointer;
+}
+.cv-position.active {
+	background: #ffffff;
+	box-shadow: inset -5px 0 0 #ff4f8b;
+	color: #111111;
+}
+
+/* Detalle: retrato y recuadro de la derecha */
+.cv-portraits {
+	position: absolute;
+	left: 1150px;
+	top: 70px;
+	width: 770px;
+	height: 1010px;
+}
+.cv-portrait {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	object-position: 50% 100%;
+}
+.cv-portrait.is-leaving {
+	animation: cv-portrait-out 0.52s ease forwards;
+}
+.cv-portrait.is-arriving {
+	animation: cv-portrait-in 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes cv-portrait-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes cv-portrait-in {
+	from {
+		opacity: 0;
+		transform: translateX(-60px);
+	}
+}
+.cv-box-wrap {
+	position: absolute;
+	left: 985px;
+	bottom: 48px;
+	width: 775px;
+}
+.cv-box {
+	position: relative;
+	min-height: 244px;
+	padding: 60px 70px 30px 98px;
+}
+.cv-box::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	clip-path: polygon(44px 0, 100% 0, calc(100% - 13px) 100%, 0 100%);
+	background: rgba(0, 5, 76, 0.95);
+}
+.cv-box-accent {
+	position: absolute;
+	left: 0;
+	top: -52px;
+	width: 400px;
+	height: 80px;
+	overflow: visible;
+	fill: #0a2cf5;
+}
+.cv-position-name {
+	position: absolute;
+	left: 72px;
+	top: -46px;
+	margin: 0;
+	font-size: 66px;
+	font-weight: 500;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	color: #0ac8fa;
+}
+.cv-position-text {
+	position: relative;
+	margin: 0;
+	font-family: "Alegreya Sans", sans-serif;
+	font-size: 37px;
+	font-weight: 500;
+	line-height: 43px;
+	color: #ffffff;
+}
+
+/* Cambio de puesto (↑↓): el recuadro de la derecha se corre a la derecha y al
+   final se "corrige" de golpe. */
+.cv-box.is-drifting {
+	animation: cv-drift-right 0.4s linear forwards;
+}
+@keyframes cv-drift-right {
+	to {
+		transform: translateX(46px);
+		opacity: 0.5;
+	}
+}
+
+/* Cambio de trabajo (LB/RB), al compás del giro de la carta (0.64 s):
+   - "out" (hasta la mitad del giro, 0.32 s): los textos de la izquierda salen
+     hacia el lado contrario al cambio (--dir: 1 con RB, -1 con LB), uno tras
+     otro, y el recuadro de la derecha sale hacia la derecha.
+   - "in" (con la carta de canto ya cambiada): los nuevos entran desde el otro
+     lado con un rebote; el número de años "salta", las estrellas se llenan una
+     por una y el recuadro llega desde la izquierda, como el retrato.
+   Se anima translate/scale (no transform) para no pisar los giros propios
+   (la etiqueta PUESTO está girada). --k ordena la cascada. */
+.cv-head-text > .cv-company {
+	--k: 0;
+}
+.cv-head-text > .cv-tag,
+.cv-head-text > .cv-job-title {
+	--k: 1;
+}
+.cv-head-text > .cv-years-label,
+.cv-head-text > .cv-years-value {
+	--k: 2;
+}
+.cv-head-text > .cv-stars,
+.cv-left-text > .cv-description {
+	--k: 3;
+}
+.cv-left-text > .cv-positions {
+	--k: 4;
+}
+.cv-head-text.is-out > *,
+.cv-left-text.is-out > * {
+	animation: cv-job-out 0.22s cubic-bezier(0.55, 0, 0.85, 0.35) calc(var(--k, 0) * 0.02s) both;
+}
+.cv-head-text.is-in > *,
+.cv-left-text.is-in > * {
+	animation: cv-job-in 0.38s cubic-bezier(0.22, 1.3, 0.42, 1) calc(var(--k, 0) * 0.025s) both;
+}
+.cv-head-text.is-in > .cv-years-value {
+	animation-name: cv-job-in-pop;
+}
+.cv-head-text.is-in .cv-stars svg.is-on {
+	animation: cv-star-pop 0.26s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.18s + var(--s) * 0.045s) both;
+}
+.cv-box.is-job-out {
+	animation: cv-box-out 0.26s cubic-bezier(0.55, 0, 0.85, 0.35) 0.04s both;
+}
+.cv-box.is-job-in {
+	animation: cv-box-in 0.42s cubic-bezier(0.22, 1.3, 0.42, 1) 0.06s both;
+}
+@keyframes cv-job-out {
+	to {
+		translate: calc(var(--dir, 1) * -70px) 0;
+		opacity: 0;
+	}
+}
+@keyframes cv-job-in {
+	from {
+		translate: calc(var(--dir, 1) * 60px) 0;
+		opacity: 0;
+	}
+	40% {
+		opacity: 1;
+	}
+	to {
+		translate: 0 0;
+		opacity: 1;
+	}
+}
+@keyframes cv-job-in-pop {
+	from {
+		translate: calc(var(--dir, 1) * 60px) 0;
+		scale: 1.35;
+		opacity: 0;
+	}
+	40% {
+		opacity: 1;
+	}
+	to {
+		translate: 0 0;
+		scale: 1;
+		opacity: 1;
+	}
+}
+@keyframes cv-star-pop {
+	from {
+		scale: 0.4;
+		fill: #cfcfcf;
+	}
+	60% {
+		scale: 1.3;
+	}
+	to {
+		scale: 1;
+	}
+}
+@keyframes cv-box-out {
+	to {
+		translate: 90px 0;
+		opacity: 0;
+	}
+}
+@keyframes cv-box-in {
+	from {
+		translate: -50px 0;
+		opacity: 0;
+	}
+	40% {
+		opacity: 1;
+	}
+	to {
+		translate: 0 0;
+		opacity: 1;
+	}
+}
+
+/* ── Celular y pantallas verticales: todo en una columna ── */
+.is-mobile .cv-scroll {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding-bottom: 20px;
+	pointer-events: auto;
+}
+.is-mobile .help-bar {
+	position: relative;
+	right: auto;
+	bottom: auto;
+	align-self: flex-end;
+	margin-top: auto;
+	padding-top: 22px;
+}
+.is-mobile .cv-list-title {
+	position: relative;
+	left: auto;
+	top: auto;
+	margin: 36vh 16px 10px;
+	font-size: 54px;
+}
+.is-mobile .cv-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0 16px 0 12px;
+}
+.is-mobile .cv-row {
+	position: relative;
+	width: auto;
+	height: 92px;
+	margin-left: calc(var(--i) * 4px);
+}
+.is-mobile .cv-row-bg,
+.is-mobile .cv-row-edge {
+	clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 100%, 15px 100%);
+}
+.is-mobile .cv-row-edge {
+	transform: translate(9px, -5px);
+}
+.is-mobile .cv-card-icon {
+	left: 8px;
+	top: -4px;
+	width: 44px;
+	height: 63px;
+}
+.is-mobile .cv-row-name {
+	left: 60px;
+	top: 4px;
+	font-size: 46px;
+}
+.is-mobile .cv-row-years {
+	right: 22px;
+	top: 0;
+	gap: 5px;
+}
+.is-mobile .cv-row-years-label {
+	font-size: 17px;
+}
+.is-mobile .cv-row-years-value {
+	font-size: 60px;
+}
+.is-mobile .cv-row-bar {
+	left: 22px;
+	right: 12px;
+	top: 54px;
+	width: auto;
+	height: 32px;
+	font-size: 22px;
+	line-height: 32px;
+}
+
+.is-mobile .cv-shift-row {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	padding: 10px 14px 0;
+}
+.is-mobile .cv-shift {
+	position: static;
+}
+.is-mobile .cv-shift-key {
+	font-size: 48px;
+}
+.is-mobile .cv-chevron {
+	width: 22px;
+	height: 28px;
+}
+.is-mobile .cv-banner {
+	position: relative;
+	-webkit-text-stroke: 0.08em #0a1550;
+	paint-order: stroke fill;
+	left: auto;
+	top: auto;
+	margin: -4px 0 0 10px;
+	font-size: 64px;
+}
+.is-mobile .cv-m-fit {
+	position: relative;
+	overflow: hidden;
+	flex: none;
+}
+.is-mobile .cv-m-fit-inner {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform-origin: 0 0;
+}
+.is-mobile .cv-card-inline {
+	position: relative;
+	flex: none;
+	width: 150px;
+	height: 213px;
+	margin: 18px auto 6px;
+}
+.is-mobile .cv-card-spacer {
+	flex: none;
+	height: 237px;
+}
+.is-mobile .cv-left-column {
+	position: relative;
+	left: auto;
+	top: auto;
+	width: auto;
+	padding: 10px 18px 0 22px;
+}
+.is-mobile .cv-description {
+	font-size: 19px;
+	line-height: 24px;
+}
+.is-mobile .cv-positions {
+	margin: 20px 0 0 -6px;
+}
+.is-mobile .cv-positions-title {
+	font-size: 16px;
+}
+.is-mobile .cv-position {
+	width: min(260px, 100%);
+	height: 36px;
+	font-size: 21px;
+}
+.is-mobile .cv-right-mobile {
+	position: relative;
+	flex: none;
+	margin-top: 18px;
+}
+.is-mobile .cv-portraits {
+	position: relative;
+	left: auto;
+	top: auto;
+	width: 100%;
+	height: 52vh;
+}
+.is-mobile .cv-box-wrap {
+	position: relative;
+	left: auto;
+	bottom: auto;
+	width: auto;
+	margin: -64px 10px 0 6px;
+}
+.is-mobile .cv-box {
+	min-height: 0;
+	padding: 34px 22px 18px 32px;
+}
+.is-mobile .cv-box::before {
+	clip-path: polygon(18px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.is-mobile .cv-box-accent {
+	top: -28px;
+	width: 200px;
+	height: 40px;
+}
+.is-mobile .cv-position-name {
+	left: 24px;
+	top: -24px;
+	font-size: 30px;
+}
+.is-mobile .cv-position-text {
+	font-size: 18px;
+	line-height: 23px;
+}
+.is-mobile .cv-in-left,
+.is-mobile .cv-in-right {
+	animation-duration: 0.38s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-root *,
+	.cv-root *::before {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0s !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+	<!-- Ícono de ejemplo junto al título de cada faceta (FACETS[].icons.title). -->
+	<path d="M90 10 160 90 90 170 20 90z" fill="#4fc3f7" />
+	<path d="M90 10 160 90 90 104z" fill="#b3e9ff" />
+	<path d="M20 90 90 104 90 170z" fill="#1e88e5" />
+	<path d="M90 10 160 90 90 170 20 90z" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+</svg>

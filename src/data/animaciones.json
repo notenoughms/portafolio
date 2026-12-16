@@ -1,0 +1,82 @@
+{
+	"_instrucciones": [
+		"Animaciones Lottie (JSON) de las páginas. Los archivos van en public/animaciones/ (con su carpeta images/ si usan imágenes sueltas) y aquí se escribe su ruta dentro de esa carpeta, o una URL pública que empiece con https://.",
+		"Si la animación sale de un HTML como animaciones/main-menu-loop.html (SVG con keyframes), conviértela así: node scripts/svg-animado-a-lottie.mjs animaciones/ENTRADA.html public/animaciones/CARPETA/SALIDA.json",
+		"horizontal: para pantallas horizontales; su lienzo mide 1920 x 1080. vertical (opcional): para celular y pantallas verticales; su lienzo mide 1080 x 1920. Si su archivo está vacío, se usa la horizontal recortada.",
+		"archivo: el bucle. inicio (opcional): animación que se reproduce una sola vez antes del bucle, al abrir o recargar la página (no al volver desde otra sección). Debe medir lo mismo que el bucle y terminar en el cuadro con el que el bucle empieza.",
+		"enfoque (opcional): punto [x, y] del lienzo que se mantiene a la vista cuando la ventana no tiene la misma proporción y hay que recortar. Sin enfoque, se recorta alrededor del centro.",
+		"La animación debe tener fondo transparente donde quieras ver lo que hay detrás.",
+		"vidrio (solo Redes): recuadro donde se pone la imagen de la red seleccionada (campo glass en src/data/portfolioData.js), debajo de la animación: solo se ve por donde la animación es transparente. x, y, ancho y alto son píxeles del lienzo de la animación. forma (opcional) recorta la imagen con un polígono de CSS, en porcentajes de ese recuadro.",
+		"anillo (solo Redes): el texto gris del anillo (ringTitle en src/i18n). centro [x, y] y radio de su línea base son píxeles del lienzo; inicio es el ángulo donde empieza (0 = a la derecha, 90 = abajo, 180 = a la izquierda) y avanza hacia abajo por la izquierda, con la parte de arriba de las letras hacia el centro.",
+		"debajoDelTexto (menú, Redes y Currículum): id del último trazo de la animación que queda debajo del texto de la página (en el menú, el número y el nombre de la izquierda; en Redes, el texto del anillo; en el Currículum, el texto gris de la LISTA): ese trazo y todo lo que se dibuja antes va detrás; lo demás, delante. Los ids son los de los <path> del HTML exportado (p0, p1...); si cada animación los nombra distinto, va una lista (['sp1', 'tp1', 'mp1']) y en cada una se usa el que tenga. Sin debajoDelTexto, o si el id no existe (avisa en la consola), el texto va encima de toda la animación.",
+		"curriculum (Currículum): tres animaciones del personaje en lugar de archivo e inicio. lista: bucle mientras se ve la LISTA (el personaje sostiene la carta). soltar: se reproduce una vez al pulsar el botón Acción (el personaje suelta la carta) y al revés al regresar a la lista. detalle: bucle del detalle (el personaje muestra la carta). Las tres miden lo mismo; soltar empieza en el cuadro con el que empieza lista y termina en el que empieza detalle.",
+		"carta (solo Currículum): dónde flota la carta del trabajo en el detalle. x, y, ancho y alto son píxeles del lienzo y giro son grados. soltar debe terminar con el reverso de la carta justo ahí: desde ese cuadro la página la mece, la voltea para mostrar el trabajo y la gira al cambiar de trabajo. capa (opcional): nombre del grupo de la carta en las animaciones (<g id='carta'>); en detalle no se dibuja, porque ahí la página pone la carta del trabajo. En celular la carta va dentro de la página, junto al nombre del puesto.",
+		"Las del Currículum que salen de animaciones/currículum-*.html (con su código propio para el antebrazo y la carta) se convierten así: node scripts/curriculum-a-lottie.mjs animaciones/currículum-transición.html public/animaciones/curriculum/transicion.json (igual con sujetar y mostrar).",
+		"Si una animación falta o no es un Lottie válido, se avisa en la consola del navegador y la página sigue sin ella."
+	],
+	"menu": {
+		"horizontal": {
+			"inicio": "",
+			"archivo": "menu/main-menu-loop.json",
+			"enfoque": [400, 540],
+			"debajoDelTexto": "p2"
+		},
+		"vertical": {
+			"inicio": "",
+			"archivo": ""
+		}
+	},
+	"redes": {
+		"horizontal": {
+			"inicio": "",
+			"archivo": "redes/redes-loop.json",
+			"enfoque": [1300, 540],
+			"vidrio": {
+				"x": 1050,
+				"y": 225,
+				"ancho": 510,
+				"alto": 268,
+				"forma": ""
+			},
+			"anillo": {
+				"centro": [1412.55, 108.59],
+				"radio": 777,
+				"inicio": 190
+			},
+			"debajoDelTexto": "p3"
+		},
+		"vertical": {
+			"inicio": "",
+			"archivo": "",
+			"vidrio": {
+				"x": 300,
+				"y": 520,
+				"ancho": 490,
+				"alto": 260,
+				"forma": ""
+			}
+		}
+	},
+	"curriculum": {
+		"horizontal": {
+			"lista": "curriculum/sujetar.json",
+			"soltar": "curriculum/transicion.json",
+			"detalle": "curriculum/mostrar.json",
+			"enfoque": [1000, 540],
+			"carta": {
+				"x": 888,
+				"y": 141,
+				"ancho": 193,
+				"alto": 273,
+				"giro": 0,
+				"capa": "carta"
+			},
+			"debajoDelTexto": ["sp1", "tp1", "mp1"]
+		},
+		"vertical": {
+			"lista": "",
+			"soltar": "",
+			"detalle": ""
+		}
+	}
+}

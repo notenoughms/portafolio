@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+	<!-- Foto de ejemplo de "Sobre mí": cámbiala en ABOUT_PHOTO (src/data/portfolioData.js). -->
+	<defs>
+		<linearGradient id="fondo" x1="0" y1="0" x2="0.35" y2="1">
+			<stop offset="0" stop-color="#e9edf3" />
+			<stop offset="1" stop-color="#9aa3b4" />
+		</linearGradient>
+		<linearGradient id="silueta" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#5d6779" />
+			<stop offset="1" stop-color="#3a4252" />
+		</linearGradient>
+	</defs>
+	<rect width="1000" height="1250" fill="url(#fondo)" />
+	<g fill="url(#silueta)">
+		<ellipse cx="560" cy="440" rx="175" ry="205" />
+		<path d="M505 610h110l18 120c160 28 300 110 340 260l27 260H90l40-250c40-150 175-240 345-270z" />
+	</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="170" viewBox="0 0 400 170">
+  <title>[RETRATO DE LA RED]</title>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#16246a"/>
+      <stop offset="1" stop-color="#07133b"/>
+    </linearGradient>
+    <pattern id="rayas" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <rect width="7" height="20" fill="#3ce2ff" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="170" fill="url(#fondo)"/>
+  <rect width="400" height="170" fill="url(#rayas)"/>
+
+  <!-- silueta genérica -->
+  <g fill="#3ce2ff" opacity="0.3">
+    <circle cx="112" cy="72" r="40"/>
+    <path d="M40 170 C40 130 72 110 112 110 C152 110 184 130 184 170 Z"/>
+  </g>
+
+  <g font-family="'Arial Black', 'Arial', sans-serif" font-weight="900" text-anchor="middle">
+    <text x="262" y="80" font-size="30" fill="#ffffff">[RETRATO]</text>
+    <text x="256" y="114" font-size="20" fill="#9af3ff">400 × 170 px</text>
+  </g>
+</svg>

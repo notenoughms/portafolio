@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="392" viewBox="0 0 760 392">
+	<!-- Ícono de ejemplo detrás de "RAMA" (FACETS[].icons.branch). -->
+	<defs>
+		<linearGradient id="rayo" x1="0" y1="1" x2="1" y2="0">
+			<stop offset="0" stop-color="#ff9d1a" />
+			<stop offset="1" stop-color="#ffc04d" />
+		</linearGradient>
+	</defs>
+	<path d="M750 8 380 176 452 186 8 384 290 214 214 204 470 80z" fill="url(#rayo)" opacity="0.92" />
+</svg>

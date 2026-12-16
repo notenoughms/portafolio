@@ -1,0 +1,56 @@
+{
+	"_instrucciones": [
+		"Este archivo es lo que lee el calendario: 'eventos' son las tarjetas de la sección Agenda y 'notas' son los puntos que aparecen debajo de la fecha seleccionada.",
+		"Las fechas van en formato AAAA-MM-DD. Las claves que empiezan con _ (como esta) se ignoran.",
+		"Cada texto puede ser un texto simple, que se muestra igual en todos los idiomas, o { \"es\": \"...\", \"en\": \"...\", \"fr\": \"...\" }; lo que falte se toma de \"es\".",
+		"Campos de cada evento: fecha (obligatoria); hasta (opcional, último día si dura varios: se dibuja una línea bajo esos días); hora (opcional, p. ej. \"10:00 - 11:30\": antes de las 18:00 se ilumina el sol, de las 18:00 en adelante la luna); titulo; banner (opcional).",
+		"banner es la imagen de fondo de la tarjeta: el nombre de un archivo en src/assets/banners-calendario/ (p. ej. \"mi-evento.jpg\") o una URL pública que empiece con https://. Tamaño recomendado: 1050 x 250 px (proporción 4:1).",
+		"Lo que está entre [CORCHETES] son ejemplos: cámbialos o bórralos."
+	],
+	"eventos": [
+		{
+			"fecha": "2026-11-19",
+			"hora": "08:00 - 17:00",
+			"titulo": {
+				"es": "The BIM Road Show 2026",
+				"en": "The BIM Road Show 2026",
+				"fr": "The BIM Road Show 2026"
+			},
+			"banner": "ejemplo-banner.svg"
+		},
+		{
+			"fecha": "2026-12-11",
+			"hasta": "2026-12-14",
+			"titulo": {
+				"es": "Visita de Masa a CDMX.",
+				"en": "Masa's visit to CDMX.",
+				"fr": "La visite de Masa à CDMX."
+			},
+			"banner": "https://zoefeast.com/wp-content/uploads/2022/07/gothic-library-banner.jpg"
+		}
+	],
+	"notas": {
+		"2026-11-25": [
+			{
+				"es": "Invitación a maestría en China.",
+				"en": "Master's degree invitation in China.",
+				"fr": "Invitation à un master en la Chine."
+			},
+			"Peach Riot × Powerpuff Girls"
+		],
+		"2026-12-28": [
+			{
+				"es": "Regalo de cassete.",
+				"en": "Cassette gift.",
+				"fr": "Cadeau de cassettes."
+			}
+		],
+		"2026-12-11": [
+			{
+				"es": "Regalo de cassette y muñequita.",
+				"en": "Cassette and doll gift.",
+				"fr": "Cadeau de cassettes et poupées."
+			}
+		]
+	}
+}

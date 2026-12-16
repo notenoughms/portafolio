@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="216" viewBox="0 0 216 216">
+	<!-- Ícono de ejemplo de la etiqueta de cada faceta (FACETS[].icons.label). -->
+	<g fill="#ec2a2a">
+		<path d="M108 14 132 84 202 108 132 132 108 202 84 132 14 108 84 84z" />
+	</g>
+	<circle cx="108" cy="108" r="22" fill="#191919" />
+</svg>

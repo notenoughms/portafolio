@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="880" viewBox="0 0 660 880">
+  <title>[TU FOTO O AVATAR]</title>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#16246a"/>
+      <stop offset="1" stop-color="#07133b"/>
+    </linearGradient>
+    <pattern id="rayas" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <rect width="28" height="28" fill="none"/>
+      <rect width="9" height="28" fill="#3ce2ff" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="660" height="880" fill="url(#fondo)"/>
+  <rect width="660" height="880" fill="url(#rayas)"/>
+  <rect x="22" y="22" width="616" height="836" fill="none" stroke="#9af3ff" stroke-width="4" stroke-dasharray="22 14" opacity="0.75"/>
+
+  <!-- silueta genérica -->
+  <g fill="#3ce2ff" opacity="0.22">
+    <circle cx="330" cy="300" r="118"/>
+    <path d="M110 700 C110 540 210 460 330 460 C450 460 550 540 550 700 Z"/>
+  </g>
+
+  <g font-family="'Arial Black', 'Arial', sans-serif" text-anchor="middle">
+    <rect x="70" y="586" width="520" height="120" fill="#d63232" transform="skewX(-8)" transform-origin="330 646"/>
+    <text x="330" y="638" font-size="50" font-weight="900" fill="#ffffff">[TU FOTO</text>
+    <text x="330" y="690" font-size="50" font-weight="900" fill="#ffffff">O AVATAR]</text>
+    <text x="330" y="764" font-size="28" font-weight="700" fill="#e9fbff">Proporción 3:4</text>
+    <text x="330" y="804" font-size="24" fill="#9af3ff">p. ej. 660 × 880 px</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="560" viewBox="0 0 360 560">
+	<!-- Ilustración de ejemplo de la carta de un trabajo del "Currículum":
+	     cámbiala en "card" de JOBS (src/data/portfolioData.js). El número romano
+	     lo pone la página encima, en la placa de abajo. -->
+	<defs>
+		<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#1b2a8f" />
+			<stop offset="0.55" stop-color="#3a1f86" />
+			<stop offset="1" stop-color="#120a3d" />
+		</linearGradient>
+		<radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+			<stop offset="0" stop-color="#ffe38a" stop-opacity="0.95" />
+			<stop offset="0.45" stop-color="#ffb347" stop-opacity="0.35" />
+			<stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+		</radialGradient>
+		<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#fff1b0" />
+			<stop offset="0.5" stop-color="#f2b83a" />
+			<stop offset="1" stop-color="#b8741c" />
+		</linearGradient>
+	</defs>
+	<rect width="360" height="560" fill="url(#cielo)" />
+	<g fill="#5b8bff" opacity="0.35">
+		<rect x="-40" y="70" width="440" height="18" transform="rotate(-18 180 80)" />
+		<rect x="-40" y="420" width="440" height="12" transform="rotate(-18 180 425)" />
+	</g>
+	<circle cx="180" cy="235" r="170" fill="url(#halo)" />
+	<g fill="none" stroke="url(#oro)" stroke-width="6">
+		<circle cx="180" cy="235" r="96" />
+		<circle cx="180" cy="235" r="62" stroke-width="4" />
+	</g>
+	<g fill="url(#oro)">
+		<polygon points="180,95 196,219 180,235 164,219" />
+		<polygon points="180,375 164,251 180,235 196,251" />
+		<polygon points="40,235 164,219 180,235 164,251" />
+		<polygon points="320,235 196,251 180,235 196,219" />
+		<polygon points="180,203 212,235 180,267 148,235" fill="#fff6d0" />
+	</g>
+	<g fill="#ffd45e" opacity="0.85">
+		<circle cx="70" cy="110" r="5" />
+		<circle cx="298" cy="150" r="4" />
+		<circle cx="88" cy="360" r="3.5" />
+		<circle cx="286" cy="330" r="5" />
+	</g>
+	<path d="M0 470 Q90 420 180 455 T360 440 V560 H0 Z" fill="#0b0630" opacity="0.9" />
+</svg>
